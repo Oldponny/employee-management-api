@@ -1,0 +1,58 @@
+
+services:
+
+  # Flask application
+  web:
+    image: employee-management-api:latest
+    container_name: employee-api-container
+    ports:
+      - "8080:5000"
+
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: root123
+      DB_NAME: employee_db
+      DB_PORT: 3306
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - my-network
+
+    restart: unless-stopped
+
+  # MySQL database
+  db:
+    image: mysql:8.0
+    container_name: employee-db-container
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: employee_db
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    networks:
+      - my-network
+
+    restart: unless-stopped
+
+# Persistent database storage
+volumes:
+  mysql-data:
+
+# Application network
+networks:
+  my-network:
+    driver: bridge
