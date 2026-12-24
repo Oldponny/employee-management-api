@@ -9,6 +9,6 @@ jobs:
     steps:
 
       - name: Check Python
-        run: echo "python --version"
+        run: python --version
       - name: Display a message
         run: echo "Employee API CI started"
