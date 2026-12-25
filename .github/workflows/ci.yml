@@ -1,14 +1,23 @@
-name: My First Workflow
+name: Employee API CI
 
-on: push
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
-  first-job:
+  employee-test:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: ls
 
       - name: Check Python
         run: python --version
-      - name: Display a message
+
+      - name: Display message
         run: echo "Employee API CI started"
